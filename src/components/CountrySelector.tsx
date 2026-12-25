@@ -14,7 +14,7 @@ export function CountrySelector({ value, onChange, variant = 'light', compact = 
   const isDark = variant === 'dark';
   return (
     <label
-      className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium cursor-pointer transition-colors shrink-0 ${
+      className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-2 min-h-[40px] text-xs font-medium cursor-pointer transition-colors shrink-0 max-w-full ${
         isDark
           ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
           : 'bg-white hover:bg-[#F7F9F5] text-[#132238] border border-[#132238]/12 shadow-sm shadow-[#132238]/5'
@@ -25,7 +25,7 @@ export function CountrySelector({ value, onChange, variant = 'light', compact = 
         aria-label="Select country and currency"
         value={value}
         onChange={(e) => onChange(e.target.value as CountryCode)}
-        className={`bg-transparent font-semibold focus:outline-none cursor-pointer pr-1 ${
+        className={`bg-transparent font-semibold text-base sm:text-xs focus:outline-none cursor-pointer pr-1 max-w-full ${
           isDark ? 'text-white [&>option]:text-[#132238]' : 'text-[#132238]'
         }`}
       >

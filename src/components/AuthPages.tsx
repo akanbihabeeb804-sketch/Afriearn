@@ -78,23 +78,23 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
       </div>
 
       {/* Right Form Panel */}
-      <div className="lg:col-span-7 flex flex-col justify-center px-5 sm:px-10 py-10">
+      <div className="lg:col-span-7 flex flex-col justify-center px-4 sm:px-8 lg:px-10 py-6 sm:py-10 min-w-0">
         <div className="w-full max-w-md mx-auto">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#132238]/70 hover:text-[#132238]"
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[#132238]/70 hover:text-[#132238]"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               Back Home
             </button>
-            <div className="lg:hidden">
+            <div className="lg:hidden shrink-0">
               <BrandLogo variant="light" size="sm" />
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-8 shadow-sm shadow-[#132238]/5 border border-[#132238]/8">
+          <div className="rounded-3xl bg-white p-5 sm:p-8 shadow-sm shadow-[#132238]/5 border border-[#132238]/8">
             <div className="hidden lg:block mb-6">
               <BrandLogo variant="light" size="sm" />
             </div>
@@ -158,7 +158,7 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className={`py-2 text-sm font-semibold rounded-xl transition-colors ${
+                className={`min-h-[44px] py-2 text-sm font-semibold rounded-xl transition-colors ${
                   mode === 'login' ? 'bg-white text-[#132238] shadow-sm' : 'text-[#132238]/60 hover:text-[#132238]'
                 }`}
               >
@@ -167,7 +167,7 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className={`py-2 text-sm font-semibold rounded-xl transition-colors ${
+                className={`min-h-[44px] py-2 text-sm font-semibold rounded-xl transition-colors ${
                   mode === 'register' ? 'bg-white text-[#132238] shadow-sm' : 'text-[#132238]/60 hover:text-[#132238]'
                 }`}
               >
@@ -226,7 +226,7 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
                   <span className="block text-xs font-semibold text-[#132238] mb-1.5">
                     Choose Plan
                   </span>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {(['starter', 'pro'] as const).map((plan) => {
                       const active = selectedPlan === plan;
                       const localPrice = getPlanPriceLocal(plan, country, state.settings);
@@ -235,7 +235,7 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
                           key={plan}
                           type="button"
                           onClick={() => setSelectedPlan(plan)}
-                          className={`rounded-xl border-2 p-3 text-left transition-all ${
+                          className={`rounded-xl border-2 p-3.5 min-h-[48px] text-left transition-all ${
                             active
                               ? 'border-[#00A651] bg-[#00A651]/8'
                               : 'border-[#132238]/12 bg-[#F7F9F5]/60 hover:border-[#132238]/25'
@@ -332,18 +332,18 @@ export function AuthPages({ mode }: { mode: 'login' | 'register' }) {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-sm shadow-sm shadow-[#00A651]/25 transition-colors mt-2"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-base sm:text-sm shadow-sm shadow-[#00A651]/25 transition-colors mt-2"
               >
                 {mode === 'login' ? 'Sign In' : 'Create Account'}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-[#132238]/8 flex items-center justify-between text-xs text-[#132238]/70">
-              <button type="button" onClick={() => navigate('/activate')} className="hover:text-[#00A651] font-medium">
+            <div className="mt-6 pt-5 border-t border-[#132238]/8 flex flex-wrap items-center justify-between gap-2 text-xs text-[#132238]/70">
+              <button type="button" onClick={() => navigate('/activate')} className="min-h-[38px] inline-flex items-center hover:text-[#00A651] font-medium">
                 Have an activation code?
               </button>
-              <button type="button" onClick={() => navigate('/pay')} className="hover:text-[#00A651] font-medium">
+              <button type="button" onClick={() => navigate('/pay')} className="min-h-[38px] inline-flex items-center hover:text-[#00A651] font-medium">
                 Go to AfriEarn Pay
               </button>
             </div>

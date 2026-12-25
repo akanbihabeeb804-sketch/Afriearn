@@ -143,12 +143,12 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
     <div className="min-h-screen bg-[#F7F9F5] text-[#101613]">
       {/* Dark Navy Secure Header */}
       <header className="sticky top-0 z-30 bg-[#132238] text-white border-b border-white/10 shadow-md shadow-[#132238]/15">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button type="button" onClick={() => navigate('/')} className="shrink-0 focus-visible:outline-none">
               <BrandLogo variant="dark" size="sm" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 border-l border-white/15 pl-4 text-xs">
+            <div className="hidden md:flex items-center gap-2 border-l border-white/15 pl-4 text-xs">
               <Lock className="w-3.5 h-3.5 text-[#00A651]" />
               <span className="font-display font-bold text-white">AfriEarn Pay</span>
               <span className="text-white/55">· Secure Checkout</span>
@@ -179,12 +179,12 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
             </button>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <CountrySelector value={state.selectedCountry} onChange={setCountry} variant="dark" compact />
             <button
               type="button"
               onClick={() => navigate(state.isAuthenticated ? '/dashboard' : '/login')}
-              className="px-4 py-2 rounded-xl bg-[#00A651] hover:bg-[#008A43] text-white text-xs font-semibold whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl bg-[#00A651] hover:bg-[#008A43] text-white text-xs font-semibold whitespace-nowrap transition-colors"
             >
               {state.isAuthenticated ? 'Dashboard' : 'Login'}
             </button>
@@ -198,15 +198,18 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
               ['pay', '/pay', 'Buy Plan'],
               ['vendors', '/pay/vendors', 'Vendors'],
               ['activate', '/activate', 'Activate'],
+              ['login', state.isAuthenticated ? '/dashboard' : '/login', state.isAuthenticated ? 'Dashboard' : 'Login'],
             ] as const
           ).map(([k, path, label]) => (
             <button
               key={k}
               type="button"
               onClick={() => navigate(path)}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${
+              className={`px-3.5 min-h-[40px] inline-flex items-center rounded-lg whitespace-nowrap shrink-0 ${
                 subpath === k || (k === 'pay' && (subpath === 'checkout' || subpath === 'success'))
                   ? 'bg-[#00A651] text-white'
+                  : k === 'login'
+                  ? 'bg-[#FFD400]/15 text-[#FFD400]'
                   : 'bg-white/10 text-white/80'
               }`}
             >
@@ -216,13 +219,13 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 min-w-0">
         <button
           type="button"
           onClick={() => navigate(subpath === 'checkout' ? '/pay' : '/')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#132238]/65 hover:text-[#132238] mb-6"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[#132238]/65 hover:text-[#132238] mb-4 sm:mb-6"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           {subpath === 'checkout' ? 'Back to Plan Selection' : 'Back to AfriEarn'}
         </button>
 
@@ -241,7 +244,7 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
                   Select your country to see instant local currency pricing. Pay online for immediate single-use code delivery or buy locally from a verified WhatsApp vendor.
                 </p>
               </div>
-              <div className="shrink-0">
+              <div className="w-full sm:w-auto shrink-0">
                 <label htmlFor="pay-country" className="block text-[11px] font-semibold text-[#132238]/65 mb-1">
                   Country & Currency
                 </label>
@@ -254,7 +257,7 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
                     setCountry(c);
                     setPendingCheckout({ country: c });
                   }}
-                  className="rounded-xl border border-[#132238]/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#132238] focus:outline-none focus:ring-2 focus:ring-[#00A651]/40"
+                  className="w-full sm:w-auto min-h-[48px] sm:min-h-0 rounded-xl border border-[#132238]/15 bg-white px-4 py-2.5 text-base sm:text-sm font-semibold text-[#132238] focus:outline-none focus:ring-2 focus:ring-[#00A651]/40"
                 >
                   {COUNTRY_LIST.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -544,33 +547,33 @@ export function PaymentPortal({ subpath }: { subpath: 'pay' | 'checkout' | 'succ
         {subpath === 'success' && (
           <div className="max-w-3xl mx-auto">
             {issuedCode ? (
-              <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-sm border border-[#00A651]/30 space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-13 h-13 rounded-2xl bg-[#00A651]/12 text-[#00A651] flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-7 h-7" />
+              <div className="rounded-3xl bg-white p-5 sm:p-10 shadow-sm border border-[#00A651]/30 space-y-6">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#00A651]/12 text-[#00A651] flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-[#00A651]">Payment Verified</p>
-                    <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#132238] mt-0.5">
+                    <h1 className="font-display font-extrabold text-xl sm:text-3xl text-[#132238] mt-0.5 leading-tight">
                       Your unique activation code is ready
                     </h1>
-                    <p className="text-sm text-[#101613]/70 mt-1">
+                    <p className="text-sm text-[#101613]/70 mt-1 break-anywhere">
                       Receipt dispatched from {state.settings.paymentsEmail}. Save or copy your code before activating.
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-3xl bg-[#132238] text-white p-7 sm:p-8 space-y-5 relative overflow-hidden">
+                <div className="rounded-3xl bg-[#132238] text-white p-5 sm:p-8 space-y-5 relative overflow-hidden">
                   <div className="absolute top-0 left-0 right-0 h-1.5 afri-gradient" />
                   <p className="text-xs font-medium text-white/65">Unique Single-Use Activation Code</p>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span className="font-mono font-bold text-2xl sm:text-4xl tracking-wider text-[#FFD400] break-all">
+                    <span className="font-mono font-bold text-xl sm:text-4xl tracking-wider text-[#FFD400] break-all">
                       {issuedCode.code}
                     </span>
                     <button
                       type="button"
                       onClick={() => copyText(issuedCode.code, 'Activation code copied')}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white text-sm font-semibold shrink-0 transition-colors"
+                      className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white text-sm font-semibold shrink-0 transition-colors"
                     >
                       <Copy className="w-4 h-4" />
                       Copy Code

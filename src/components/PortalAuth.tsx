@@ -41,7 +41,7 @@ export function VendorLogin() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-white p-8 sm:p-9 shadow-2xl shadow-black/40 border border-white/10">
+        <div className="rounded-3xl bg-white p-6 sm:p-9 shadow-2xl shadow-black/40 border border-white/10">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-11 h-11 rounded-2xl bg-[#132238] text-[#FFD400] flex items-center justify-center shrink-0">
               <Store className="w-5 h-5" />
@@ -103,7 +103,7 @@ export function VendorLogin() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-sm shadow-md shadow-[#00A651]/25 transition-colors"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-base sm:text-sm shadow-md shadow-[#00A651]/25 transition-colors"
             >
               Login
               <ArrowRight className="w-4 h-4" />
@@ -154,7 +154,7 @@ export function AdminLogin() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-white p-8 sm:p-9 shadow-2xl shadow-black/40 border border-white/10">
+        <div className="rounded-3xl bg-white p-6 sm:p-9 shadow-2xl shadow-black/40 border border-white/10">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-11 h-11 rounded-2xl bg-[#132238] text-[#00A651] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
@@ -216,7 +216,7 @@ export function AdminLogin() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-sm shadow-md shadow-[#00A651]/25 transition-colors"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#00A651] hover:bg-[#008A43] text-white font-semibold text-base sm:text-sm shadow-md shadow-[#00A651]/25 transition-colors"
             >
               Sign In
               <ArrowRight className="w-4 h-4" />

@@ -243,14 +243,14 @@ export function UserDashboard({ initialSection = 'overview' }: { initialSection?
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9F5] flex">
+    <div className="min-h-screen bg-[#F7F9F5] flex overflow-x-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{SidebarContent}</aside>
 
       {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="w-64 h-full shadow-2xl">{SidebarContent}</div>
+          <div className="w-64 max-w-[85vw] h-full shadow-2xl">{SidebarContent}</div>
           <button
             type="button"
             aria-label="Close sidebar"
@@ -263,24 +263,24 @@ export function UserDashboard({ initialSection = 'overview' }: { initialSection?
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#132238]/8 px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#132238]/8 px-4 sm:px-6 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2 rounded-xl bg-[#F7F9F5] text-[#132238]"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#F7F9F5] text-[#132238] shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display font-extrabold text-lg sm:text-xl text-[#132238] truncate">
+              <h1 className="font-display font-extrabold text-base sm:text-xl text-[#132238] truncate">
                 {NAV_ITEMS.find((n) => n.id === section)?.label}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <CountrySelector value={state.selectedCountry} onChange={setCountry} compact />
             <div className="hidden sm:flex items-center gap-4 text-xs border-l border-[#132238]/10 pl-4">
               <div>
@@ -300,14 +300,14 @@ export function UserDashboard({ initialSection = 'overview' }: { initialSection?
               type="button"
               onClick={() => setSection('profile')}
               aria-label="Open profile"
-              className="w-9 h-9 rounded-xl bg-[#132238] text-[#FFD400] font-display font-bold text-xs flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-xl bg-[#132238] text-[#FFD400] font-display font-bold text-xs flex items-center justify-center shrink-0"
             >
               {currentUser.avatarInitials}
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1200px] w-full mx-auto space-y-6 min-w-0">
           {/* Plan Not Activated Banner */}
           {currentUser.plan === 'none' && section !== 'activate' && (
             <div className="rounded-3xl bg-[#132238] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1481,8 +1481,8 @@ export function UserDashboard({ initialSection = 'overview' }: { initialSection?
         const themeFallback = themeFallbackMap[latestCourse.theme];
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+            <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
               <MediaBanner src={latestCourse.bannerUrl} alt={latestCourse.title} fallbackClass={themeFallback} className="h-44 sm:h-52">
                 <div className="flex items-start justify-between gap-4">
                   <span className="text-xs font-semibold text-[#FFD400]">

@@ -14,16 +14,43 @@
 }
 
 @layer base {
-  html {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: #F7F9F5;
     color: #101613;
+    overflow-x: hidden;
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
   }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Prevent iOS Safari auto-zoom on inputs/selects/textareas on phones */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .font-display {

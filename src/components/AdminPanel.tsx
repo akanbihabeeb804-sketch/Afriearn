@@ -237,40 +237,40 @@ export function AdminPanel() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9F5] flex">
+    <div className="min-h-screen bg-[#F7F9F5] flex overflow-x-hidden">
       <aside className="hidden lg:block w-68 shrink-0 sticky top-0 h-screen">{Sidebar}</aside>
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="w-68 h-full shadow-2xl">{Sidebar}</div>
+          <div className="w-68 max-w-[85vw] h-full shadow-2xl">{Sidebar}</div>
           <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close sidebar" className="flex-1 bg-black/50" />
         </div>
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white border-b border-[#132238]/8 px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 bg-white border-b border-[#132238]/8 px-4 sm:px-6 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open admin menu"
-              className="lg:hidden p-2 rounded-xl bg-[#F7F9F5] text-[#132238]"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#F7F9F5] text-[#132238] shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="font-display font-extrabold text-lg sm:text-xl text-[#132238]">
+            <h1 className="font-display font-extrabold text-base sm:text-xl text-[#132238] truncate">
               {ADMIN_NAV.find((n) => n.id === tab)?.label}
             </h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <CountrySelector value={state.selectedCountry} onChange={setCountry} compact />
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1200px] w-full mx-auto space-y-6 min-w-0">
           {/* OVERVIEW */}
           {tab === 'overview' && (
-            <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="space-y-6 min-w-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="rounded-3xl bg-[#132238] text-white p-6">
                   <p className="text-xs text-white/65">Total Registered Users</p>
                   <p className="font-display font-extrabold text-3xl mt-1 tabular-nums">{state.users.length}</p>
@@ -308,13 +308,13 @@ export function AdminPanel() {
               </div>
 
               {/* Revenue Chart */}
-              <div className="rounded-3xl bg-white p-7 border border-[#132238]/8">
+              <div className="rounded-3xl bg-white p-5 sm:p-7 border border-[#132238]/8 min-w-0">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                   <div>
                     <h2 className="font-display font-bold text-lg text-[#132238]">Revenue Overview</h2>
                     <p className="text-xs text-[#101613]/60">Direct online sales vs wholesale vendor pack volume</p>
                   </div>
-                  <div className="flex items-center gap-4 text-xs font-medium">
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-[#00A651]" /> Direct Sales
                     </span>
@@ -323,34 +323,36 @@ export function AdminPanel() {
                     </span>
                   </div>
                 </div>
-                <div className="relative h-60 flex items-end justify-between gap-4 sm:gap-8 pt-8 border-b border-[#132238]/12">
-                  {/* Subtle horizontal chart guidelines */}
-                  <div className="absolute inset-x-0 top-8 bottom-8 flex flex-col justify-between pointer-events-none">
-                    {[150, 100, 50].map((v) => (
-                      <div key={v} className="w-full border-t border-dashed border-[#132238]/8" />
+                <div className="overflow-x-auto pb-1">
+                  <div className="relative h-60 min-w-[300px] flex items-end justify-between gap-2 sm:gap-6 lg:gap-8 pt-8 border-b border-[#132238]/12">
+                    {/* Subtle horizontal chart guidelines */}
+                    <div className="absolute inset-x-0 top-8 bottom-8 flex flex-col justify-between pointer-events-none">
+                      {[150, 100, 50].map((v) => (
+                        <div key={v} className="w-full border-t border-dashed border-[#132238]/8" />
+                      ))}
+                    </div>
+                    {monthlyRevenueBars.map((b) => (
+                      <div key={b.month} className="relative z-10 flex-1 min-w-0 flex flex-col items-center gap-2 h-full justify-end">
+                        <div className="w-full max-w-[64px] flex items-end gap-1 sm:gap-1.5 h-full">
+                          <div className="flex-1 min-w-0 flex flex-col items-center justify-end h-full">
+                            <span className="text-[9px] sm:text-[10px] font-semibold text-[#00A651] tabular-nums mb-1 leading-none">{b.direct}k</span>
+                            <div
+                              className="w-full rounded-t-lg bg-[#00A651] transition-all"
+                              style={{ height: `${(b.direct / 160) * 100}%` }}
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col items-center justify-end h-full">
+                            <span className="text-[9px] sm:text-[10px] font-semibold text-[#D97706] tabular-nums mb-1 leading-none">{b.vendor}k</span>
+                            <div
+                              className="w-full rounded-t-lg bg-gradient-to-t from-[#FF8A00] to-[#FFD400] transition-all"
+                              style={{ height: `${(b.vendor / 160) * 100}%` }}
+                            />
+                          </div>
+                        </div>
+                        <span className="text-[11px] sm:text-xs font-semibold text-[#132238]/75 pb-2">{b.month}</span>
+                      </div>
                     ))}
                   </div>
-                  {monthlyRevenueBars.map((b) => (
-                    <div key={b.month} className="relative z-10 flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                      <div className="w-full max-w-[64px] flex items-end gap-1.5 h-full">
-                        <div className="flex-1 flex flex-col items-center justify-end h-full">
-                          <span className="text-[10px] font-semibold text-[#00A651] tabular-nums mb-1">{b.direct}k</span>
-                          <div
-                            className="w-full rounded-t-lg bg-[#00A651] transition-all"
-                            style={{ height: `${(b.direct / 160) * 100}%` }}
-                          />
-                        </div>
-                        <div className="flex-1 flex flex-col items-center justify-end h-full">
-                          <span className="text-[10px] font-semibold text-[#D97706] tabular-nums mb-1">{b.vendor}k</span>
-                          <div
-                            className="w-full rounded-t-lg bg-gradient-to-t from-[#FF8A00] to-[#FFD400] transition-all"
-                            style={{ height: `${(b.vendor / 160) * 100}%` }}
-                          />
-                        </div>
-                      </div>
-                      <span className="text-xs font-semibold text-[#132238]/75 pb-2">{b.month}</span>
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>
@@ -718,9 +720,9 @@ export function AdminPanel() {
                   value={codeSearch}
                   onChange={(e) => setCodeSearch(e.target.value)}
                   placeholder="Search code, vendor, or user..."
-                  className="rounded-xl bg-white border border-[#132238]/12 px-4 py-2.5 text-xs w-72"
+                  className="rounded-xl bg-white border border-[#132238]/12 px-4 py-2.5 text-sm sm:text-xs w-full sm:w-72"
                 />
-                <div className="flex items-center gap-1 p-1 bg-white rounded-xl border border-[#132238]/10">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-white rounded-xl border border-[#132238]/10 w-full sm:w-auto">
                   {['ALL', 'Unused', 'Used', 'Expired', 'Cancelled'].map((s) => (
                     <button
                       key={s}

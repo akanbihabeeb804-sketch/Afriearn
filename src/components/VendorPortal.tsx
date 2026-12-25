@@ -188,11 +188,11 @@ export function VendorPortal({ section = 'dashboard' }: { section?: VendorSectio
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9F5] flex text-[#101613]">
+    <div className="min-h-screen bg-[#F7F9F5] flex text-[#101613] overflow-x-hidden">
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{Sidebar}</aside>
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="w-64 h-full shadow-2xl">{Sidebar}</div>
+          <div className="w-64 max-w-[85vw] h-full shadow-2xl">{Sidebar}</div>
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
@@ -203,18 +203,18 @@ export function VendorPortal({ section = 'dashboard' }: { section?: VendorSectio
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white border-b border-[#132238]/8 px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 bg-white border-b border-[#132238]/8 px-4 sm:px-6 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2 rounded-xl bg-[#F7F9F5] text-[#132238]"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#F7F9F5] text-[#132238] shrink-0"
             >
               {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
             <div className="min-w-0">
-              <h1 className="font-display font-extrabold text-lg sm:text-xl text-[#132238] truncate">
+              <h1 className="font-display font-extrabold text-base sm:text-xl text-[#132238] truncate">
                 {VENDOR_NAV.find((n) => n.id === section)?.label}
               </h1>
               <p className="text-[11px] text-[#101613]/55 truncate">
@@ -223,16 +223,16 @@ export function VendorPortal({ section = 'dashboard' }: { section?: VendorSectio
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <CountrySelector value={displayCountry} onChange={setCountry} compact />
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1200px] w-full mx-auto space-y-6 min-w-0">
           {/* DASHBOARD OVERVIEW */}
           {section === 'dashboard' && (
-            <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="space-y-6 min-w-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div className="rounded-3xl bg-[#132238] text-white p-5">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-white/65">Wallet Balance</span>
@@ -397,13 +397,13 @@ export function VendorPortal({ section = 'dashboard' }: { section?: VendorSectio
 
               <div>
                 <p className="text-xs font-semibold text-[#132238] mb-2">Select Pack Quantity</p>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {PACK_SIZES.map((qty) => (
                     <button
                       key={qty}
                       type="button"
                       onClick={() => setPackQty(qty)}
-                      className={`py-3 rounded-xl border text-sm font-bold tabular-nums transition-colors ${
+                      className={`min-h-[48px] py-3 rounded-xl border text-sm font-bold tabular-nums transition-colors ${
                         packQty === qty
                           ? 'bg-[#132238] text-white border-[#132238]'
                           : 'bg-[#F7F9F5] text-[#132238] border-[#132238]/10 hover:border-[#00A651]'
