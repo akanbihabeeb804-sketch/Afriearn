@@ -1,0 +1,6 @@
+{
+  "name": "AfriEarn",
+  "description": "Earn. Learn. Rise. Task-based earning, digital skills courses, mini games, and scheduled multi-currency payouts for Nigeria, Kenya, Ghana, and South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
